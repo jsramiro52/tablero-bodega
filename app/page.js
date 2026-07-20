@@ -157,8 +157,15 @@ export default function Page() {
             const badge = estadoBadge(o.estado);
             const paraDespues = (o.nota_urgencia || '').toLowerCase().includes('despu');
             const done = o.estado === 'printed';
+            const esPack = !!o.es_pack;
+            const pedidos = Array.isArray(o.pedidos) && o.pedidos.length ? o.pedidos : [o.orden];
             return (
-              <article className={`ticket${done ? ' done' : ''}`} key={o.orden}>
+              <article className={`ticket${done ? ' done' : ''}${esPack ? ' pack' : ''}`} key={o.orden}>
+                {esPack && (
+                  <div className="pack-banner">
+                    📦 UNA SOLA CAJA — {pedidos.length} pedidos juntos
+                  </div>
+                )}
                 {o.imagen ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -175,7 +182,9 @@ export default function Page() {
                 )}
                 <div className="info">
                   <div className="order-row">
-                    <span className="order-id">#{o.orden}</span>
+                    <span className="order-id">
+                      {esPack ? pedidos.map((p) => `#${p}`).join('  +  ') : `#${o.orden}`}
+                    </span>
                     <div className="badges">
                       <span className={`stamp ${badge.cls}`}>{badge.txt}</span>
                       <span className={`stamp ${paraDespues ? 'later' : 'hoy'}`}>
