@@ -21,6 +21,8 @@ function fmtGen(iso) {
   return d.toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' });
 }
 
+const PACK_COLORS = 6;
+
 function estadoBadge(estado) {
   if (estado === 'printed') return { cls: 'guia-ok', txt: '✓ Guía impresa' };
   if (estado === 'ready_to_print') return { cls: 'guia-falta', txt: 'Falta imprimir guía' };
@@ -158,41 +160,20 @@ export default function Page() {
             const paraDespues = (o.nota_urgencia || '').toLowerCase().includes('despu');
             const done = o.estado === 'printed';
             const esPack = !!o.es_pack;
-            const pedidos = Array.isArray(o.pedidos) && o.pedidos.length ? o.pedidos : [o.orden];
-            const imagenes =
-              Array.isArray(o.imagenes) && o.imagenes.length
-                ? o.imagenes
-                : o.imagen
-                ? [o.imagen]
-                : [];
+            const packColor = esPack ? ((o.pack_id - 1) % PACK_COLORS) + 1 : null;
             return (
-              <article className={`ticket${done ? ' done' : ''}${esPack ? ' pack' : ''}`} key={o.orden}>
+              <article
+                className={`ticket${done ? ' done' : ''}${esPack ? ` pack pack-c${packColor}` : ''}`}
+                key={o.orden}
+              >
                 {esPack && (
-                  <div className="pack-banner">
-                    📦 UNA SOLA CAJA — {pedidos.length} pedidos juntos
-                  </div>
+                  <div className="pack-banner">📦 Va en el mismo paquete — guía {o.tracking}</div>
                 )}
-                {imagenes.length > 1 ? (
-                  <div className="thumb-stack">
-                    {imagenes.map((src, i) => (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        key={i}
-                        className="thumb-mini"
-                        src={src}
-                        alt=""
-                        loading="lazy"
-                        onError={(e) => {
-                          e.currentTarget.style.opacity = 0.15;
-                        }}
-                      />
-                    ))}
-                  </div>
-                ) : imagenes.length === 1 ? (
+                {o.imagen ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     className="thumb"
-                    src={imagenes[0]}
+                    src={o.imagen}
                     alt={o.producto}
                     loading="lazy"
                     onError={(e) => {
@@ -204,9 +185,7 @@ export default function Page() {
                 )}
                 <div className="info">
                   <div className="order-row">
-                    <span className="order-id">
-                      {esPack ? pedidos.map((p) => `#${p}`).join('  +  ') : `#${o.orden}`}
-                    </span>
+                    <span className="order-id">#{o.orden}</span>
                     <div className="badges">
                       <span className={`stamp ${badge.cls}`}>{badge.txt}</span>
                       <span className={`stamp ${paraDespues ? 'later' : 'hoy'}`}>

@@ -156,21 +156,28 @@ button.btn svg { width: 15px; height: 15px; flex: none; }
   break-inside: avoid;
 }
 .ticket.done { opacity: 0.62; }
+
 .ticket.pack {
-  border-color: var(--accent-ink);
   border-width: 2px;
-  box-shadow: inset 4px 0 0 var(--accent);
-  background: color-mix(in srgb, var(--accent) 10%, var(--paper-2));
+  box-shadow: inset 4px 0 0 var(--pack-color);
+  background: color-mix(in srgb, var(--pack-color) 10%, var(--paper-2));
+  border-color: color-mix(in srgb, var(--pack-color) 55%, var(--line));
 }
+.ticket.pack-c1 { --pack-color: #f0b429; }
+.ticket.pack-c2 { --pack-color: #4f8fdb; }
+.ticket.pack-c3 { --pack-color: #3fae6b; }
+.ticket.pack-c4 { --pack-color: #d9668b; }
+.ticket.pack-c5 { --pack-color: #9b6fd1; }
+.ticket.pack-c6 { --pack-color: #de7c3e; }
 
 .pack-banner {
   grid-column: 1 / -1;
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--accent-ink);
-  background: var(--accent);
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--pack-color) 70%, black);
+  background: color-mix(in srgb, var(--pack-color) 25%, var(--paper-2));
+  border: 1px solid var(--pack-color);
   border-radius: 5px;
   padding: 4px 9px;
   margin: -2px 0 8px;
@@ -193,28 +200,6 @@ button.btn svg { width: 15px; height: 15px; flex: none; }
   justify-content: center;
   font-size: 26px;
   color: var(--line);
-}
-
-.thumb-stack {
-  width: 92px;
-  height: 92px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-auto-rows: 1fr;
-  gap: 3px;
-  border-radius: 7px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--paper);
-  padding: 3px;
-}
-.thumb-mini {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: var(--paper);
-  border-radius: 3px;
-  border: 1px solid var(--line);
 }
 
 .info { min-width: 0; }
