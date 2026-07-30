@@ -159,6 +159,12 @@ export default function Page() {
             const done = o.estado === 'printed';
             const esPack = !!o.es_pack;
             const pedidos = Array.isArray(o.pedidos) && o.pedidos.length ? o.pedidos : [o.orden];
+            const imagenes =
+              Array.isArray(o.imagenes) && o.imagenes.length
+                ? o.imagenes
+                : o.imagen
+                ? [o.imagen]
+                : [];
             return (
               <article className={`ticket${done ? ' done' : ''}${esPack ? ' pack' : ''}`} key={o.orden}>
                 {esPack && (
@@ -166,11 +172,27 @@ export default function Page() {
                     📦 UNA SOLA CAJA — {pedidos.length} pedidos juntos
                   </div>
                 )}
-                {o.imagen ? (
+                {imagenes.length > 1 ? (
+                  <div className="thumb-stack">
+                    {imagenes.map((src, i) => (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        key={i}
+                        className="thumb-mini"
+                        src={src}
+                        alt=""
+                        loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.style.opacity = 0.15;
+                        }}
+                      />
+                    ))}
+                  </div>
+                ) : imagenes.length === 1 ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     className="thumb"
-                    src={o.imagen}
+                    src={imagenes[0]}
                     alt={o.producto}
                     loading="lazy"
                     onError={(e) => {

@@ -195,6 +195,28 @@ button.btn svg { width: 15px; height: 15px; flex: none; }
   color: var(--line);
 }
 
+.thumb-stack {
+  width: 92px;
+  height: 92px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 3px;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: 3px;
+}
+.thumb-mini {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--paper);
+  border-radius: 3px;
+  border: 1px solid var(--line);
+}
+
 .info { min-width: 0; }
 
 .order-row {
