@@ -101,6 +101,13 @@ export default function Page() {
     if (!proximo || new Date(o.hora_limite) < new Date(proximo.hora_limite)) proximo = o;
   }
 
+  // Varias ordenes pueden compartir un mismo envio (mismo Tracking = misma caja fisica).
+  // El contador de arriba debe reflejar cuantos paquetes hay que despachar, no cuantas
+  // filas/order IDs hay (esas se siguen viendo todas abajo, una tarjeta por orden).
+  const paquetesPendientes = new Set(
+    ordenes.map((o, i) => o.tracking || `__sin_guia_${o.orden || i}`),
+  ).size;
+
   return (
     <div className="wrap">
       <header className="bar">
@@ -143,7 +150,7 @@ export default function Page() {
       </header>
 
       <div className="count-row">
-        <strong>{ordenes.length}</strong>
+        <strong>{paquetesPendientes}</strong>
         <span>pedidos pendientes de despacho</span>
       </div>
 
