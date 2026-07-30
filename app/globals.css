@@ -229,8 +229,22 @@ button.btn svg { width: 15px; height: 15px; flex: none; }
 
 .client { font-size: 15px; font-weight: 700; margin: 0 0 1px; }
 .city { font-size: 12px; color: var(--ink-soft); margin: 0 0 8px; }
-.product { font-size: 12.5px; line-height: 1.4; margin: 0 0 8px; white-space: pre-line; }
-.product .qty { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); }
+
+.product-list { margin: 0 0 8px; }
+.product-line {
+  font-size: 12.5px;
+  line-height: 1.4;
+  margin: 0 0 3px;
+  padding-left: 13px;
+  position: relative;
+}
+.product-line::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--ink-soft);
+}
+.product-line:last-child { margin-bottom: 0; }
 
 .meta {
   display: flex;

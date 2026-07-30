@@ -194,10 +194,20 @@ export default function Page() {
                   </div>
                   <p className="client">{o.cliente}</p>
                   <p className="city">{o.ciudad}</p>
-                  <p className="product">
-                    <span className="qty">{o.cantidad}×</span> {o.producto}
-                  </p>
+                  <div className="product-list">
+                    {o.producto
+                      .split('\n')
+                      .filter(Boolean)
+                      .map((linea, i) => (
+                        <p className="product-line" key={i}>
+                          {linea}
+                        </p>
+                      ))}
+                  </div>
                   <div className="meta">
+                    <span>
+                      Piezas: <b>{o.cantidad}</b>
+                    </span>
                     <span>
                       Corte: <b>{fmtLimite(o.hora_limite)}</b>
                     </span>
